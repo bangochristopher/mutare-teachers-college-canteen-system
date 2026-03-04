@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Student System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>QR Code Student Management System</h1>
+        </header>
+        
+        <nav class="navigation">
+            <button class="nav-btn active" data-section="dashboard">📊 Dashboard</button>
+            <button class="nav-btn" data-section="register">📝 Register Student</button>
+            <button class="nav-btn" data-section="students">👥 View Students</button>
+            <button class="nav-btn" data-section="export">📤 Export QR</button>
+        </nav>
+        
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-value" id="totalStudents">0</div>
+                        <div class="stat-label">Total Students</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔲</div>
+                        <div class="stat-value" id="totalQR">0</div>
+                        <div class="stat-label">QR Generated</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-value" id="todayAdded">0</div>
+                        <div class="stat-label">Added Today</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎓</div>
+                        <div class="stat-value" id="year2Students">0</div>
+                        <div class="stat-label">Year 2 Students</div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-content">
+                    <div class="recent-students">
+                        <h3>Recent Registrations</h3>
+                        <div id="recentStudentsList"></div>
+                    </div>
+                    <div class="year-distribution">
+                        <h3>Year Distribution</h3>
+                        <div id="yearDistribution"></div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Register Student Section -->
+            <section id="register-section" class="section">
+                <div class="form-container">
+                    <div class="form-card">
+                        <h2>Register New Student</h2>
+                        <form id="studentForm">
+                            <div class="form-group">
+                                <label for="studentNumber">Student Number *</label>
+                                <input type="text" id="studentNumber" placeholder="e.g., STU2024001" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="studentName">Full Name *</label>
+                                <input type="text" id="studentName" placeholder="e.g., John Doe" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="idNumber">ID Number *</label>
+                                <input type="text" id="idNumber" placeholder="e.g., 123456789" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="department">Department *</label>
+                                <input type="text" id="department" placeholder="e.g., Computer Science" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="yearOfStudy">Year of Study *</label>
+                                <select id="yearOfStudy" required>
+                                    <option value="">Select Year</option>
+                                    <option value="1">Year 1</option>
+                                    <option value="2">Year 2</option>
+                                    <option value="3">Year 3</option>
+                                    <option value="4">Year 4</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Register Student</button>
+                        </form>
+                    </div>
+                    
+                    <div class="qr-preview">
+                        <h2>QR Code Preview</h2>
+                        <div id="qrcodeContainer">
+                            <div id="qrcode"></div>
+                        </div>
+                        <div class="qr-actions">
+                            <button class="btn btn-secondary" id="downloadQRBtn" disabled>Download QR</button>
+                            <button class="btn btn-outline" id="extractQRBtn" disabled>Extract QR</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- View Students Section -->
+            <section id="students-section" class="section">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search by name, number, ID, department...">
+                    <select id="filterYear">
+                        <option value="">All Years</option>
+                        <option value="1">Year 1</option>
+                        <option value="2">Year 2</option>
+                        <option value="3">Year 3</option>
+                        <option value="4">Year 4</option>
+                    </select>
+                    <button id="searchBtn" class="btn btn-primary">Search</button>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student Number</th>
+                                <th>Name</th>
+                                <th>ID Number</th>
+                                <th>Department</th>
+                                <th>Year</th>
+                                <th>Date Registered</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- Export QR Section -->
+            <section id="export-section" class="section">
+                <div class="export-options">
+                    <h2>Export QR Codes</h2>
+                    <div class="export-stats">
+                        <div class="stat-card small">
+                            <div class="stat-value" id="exportCount">0</div>
+                            <div class="stat-label">Ready for Export</div>
+                        </div>
+                    </div>
+                    
+                    <div class="export-buttons">
+                        <button class="btn btn-primary" id="exportAllQR">Export All QR Codes</button>
+                        <button class="btn btn-secondary" id="exportSelectedQR" disabled>Export Selected</button>
+                        <button class="btn btn-outline" id="exportCSV">Export as CSV</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Modal for student details -->
+        <div id="studentModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Student Details</h3>
+                    <span class="close" id="closeModal">&times;</span>
+                </div>
+                <div class="modal-body" id="modalContent"></div>
+            </div>
+        </div>
+        
+        <!-- Toast notification -->
+        <div id="toast" class="toast"></div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

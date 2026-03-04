@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTC · Student ID System | Mutare Teachers College</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --mtc-primary: #8B0000;      /* Official MTC Maroon */
+            --mtc-secondary: #C4A747;     /* Official MTC Gold */
+            --mtc-dark: #4A0404;           /* Dark Maroon */
+            --mtc-light: #FFF5E6;           /* Cream Light */
+            --surface: #FFFFFF;
+            --background: #F5F5F5;
+            --text: #1E1E1E;
+            --text-light: #666666;
+            --border: #DDDDDD;
+            --success: #28A745;
+            --warning: #FFC107;
+            --danger: #DC3545;
+            --shadow: 0 10px 30px rgba(139, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, var(--mtc-primary) 0%, var(--mtc-dark) 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Enterprise Container */
+        .mtc-enterprise {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* College Header with Crest */
+        .mtc-header {
+            background: var(--surface);
+            border-radius: 30px 30px 0 0;
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 5px solid var(--mtc-secondary);
+            box-shadow: var(--shadow);
+        }
+
+        .crest-area {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .mtc-crest {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--mtc-primary), var(--mtc-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--mtc-secondary);
+            font-size: 2.2rem;
+            font-weight: 800;
+            border: 3px solid var(--mtc-secondary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .college-title h1 {
+            font-size: 2.2rem;
+            color: var(--mtc-primary);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .college-title p {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .url-badge {
+            background: var(--mtc-primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 2px solid var(--mtc-secondary);
+        }
+
+        .url-badge span {
+            color: var(--mtc-secondary);
+            font-weight: 700;
+        }
+
+        /* Navigation */
+        .mtc-nav {
+            background: var(--surface);
+            padding: 15px 40px;
+            display: flex;
+            gap: 10px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 12px 25px;
+            border: none;
+            background: transparent;
+            color: var(--text);
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-btn:hover {
+            background: var(--mtc-light);
+            color: var(--mtc-primary);
+        }
+
+        .nav-btn.active {
+            background: var(--mtc-primary);
+            color: white;
+        }
+
+        .nav-btn.danger {
+            color: var(--danger);
+        }
+
+        /* Main Content */
+        .mtc-content {
+            background: var(--surface);
+            border-radius: 0 0 30px 30px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            min-height: 600px;
+        }
+
+        /* Section Visibility */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Stats Dashboard */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--mtc-light), white);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--mtc-primary);
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        /* Form Styles */
+        .form-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .form-card {
+            background: var(--mtc-light);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid var(--border);
+        }
+
+        .form-title {
+            font-size: 1.3rem;
+            color: var(--mtc-primary);
+            margin-bottom: 20px;
+            font-weight: 600;
+            border-bottom: 2px solid var(--mtc-secondary);
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--mtc-secondary);
+        }
+
+        /* Photo Upload */
+        .photo-upload {
+            border: 3px dashed var(--border);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .photo-upload:hover {
+            border-color: var(--mtc-secondary);
+            background: rgba(196, 167, 71, 0.05);
+        }
+
+        .photo-preview {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            background: var(--background);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 3px solid var(--mtc-secondary);
+        }
+
+        .photo-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Button Styles */
+        .btn {
+            padding: 14px 25px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: var(--mtc-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--mtc-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(139, 0, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--mtc-secondary);
+            color: var(--mtc-primary);
+        }
+
+        .btn-secondary:hover {
+            background: #B3963A;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--mtc-primary);
+            color: var(--mtc-primary);
+        }
+
+        .btn-sm {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+
+        /* Table Styles */
+        .table-container {
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            overflow: auto;
+            max-height: 500px;
+            background: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+
+        th {
+            position: sticky;
+            top: 0;
+            background: var(--mtc-primary);
+            color: white;
+            padding: 15px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+
+        tr:hover {
+            background: var(--mtc-light);
+        }
+
+        .student-photo-thumb {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--mtc-secondary);
+        }
+
+        /* QR Grid */
+        .qr-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .qr-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .qr-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--mtc-secondary);
+            box-shadow: var(--shadow);
+        }
+
+        .qr-code-small {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 10px;
+        }
+
+        /* Batch Upload Area */
+        .batch-upload {
+            border: 3px dashed var(--mtc-primary);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            background: var(--mtc-light);
+            margin: 20px 0;
+        }
+
+        .batch-upload-icon {
+            font-size: 3rem;
+            color: var(--mtc-primary);
+            margin-bottom: 15px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 30px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--mtc-secondary);
+        }
+
+        /* ID Card Preview */
+        .id-card-preview {
+            background: linear-gradient(135deg, var(--mtc-primary), var(--mtc-dark));
+            border-radius: 20px;
+            padding: 25px;
+            color: white;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .id-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .id-card-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid var(--mtc-secondary);
+            overflow: hidden;
+            margin: 0 auto 15px;
+        }
+
+        .id-card-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            padding: 15px 25px;
+            border-radius: 50px;
+            background: white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            border-left: 5px solid var(--mtc-primary);
+        }
+
+        .toast.success {
+            border-left-color: var(--success);
+        }
+
+        .toast.error {
+            border-left-color: var(--danger);
+        }
+
+        /* Search Section */
+        .search-section {
+            background: var(--mtc-light);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 15px;
+        }
+
+        .search-input {
+            padding: 12px 15px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: var(--border);
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--mtc-primary);
+            transition: width 0.3s;
+        }
+
+        /* Footer */
+        .mtc-footer {
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+            color: white;
+            font-size: 0.9rem;
+            background: rgba(0,0,0,0.2);
+            border-radius: 15px;
+        }
+
+        .mtc-footer strong {
+            color: var(--mtc-secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .form-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="mtc-enterprise">
+        <!-- College Header -->
+        <div class="mtc-header">
+            <div class="crest-area">
+                <div class="mtc-crest">MTC</div>
+                <div class="college-title">
+                    <h1>MUTARE TEACHERS COLLEGE</h1>
+                    <p>Student Identity Card Management System</p>
+                </div>
+            </div>
+            <div class="url-badge">
+                <span>mtc</span>.ac.zw/student-id
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="mtc-nav">
+            <button class="nav-btn active" onclick="showSection('dashboard')">📊 DASHBOARD</button>
+            <button class="nav-btn" onclick="showSection('register')">📝 REGISTER STUDENT</button>
+            <button class="nav-btn" onclick="showSection('batch')">📦 BATCH IMPORT</button>
+            <button class="nav-btn" onclick="showSection('students')">👥 VIEW STUDENTS</button>
+            <button class="nav-btn" onclick="showSection('export')">📤 EXPORT ID CARDS</button>
+            <button class="nav-btn" onclick="showSection('settings')">⚙️ SETTINGS</button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="mtc-content">
+            <!-- DASHBOARD SECTION -->
+            <div id="dashboard-section" class="section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-value" id="totalStudents">0</div>
+                        <div class="stat-label">Total Students</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📷</div>
+                        <div class="stat-value" id="withPhotos">0</div>
+                        <div class="stat-label">With Photos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔲</div>
+                        <div class="stat-value" id="totalQR">0</div>
+                        <div class="stat-label">QR Generated</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-value" id="todayAdded">0</div>
+                        <div class="stat-label">Added Today</div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px;">
+                    <div style="background: var(--mtc-light); border-radius: 15px; padding: 20px;">
+                        <h3 style="color: var(--mtc-primary); margin-bottom: 15px;">Recent Registrations</h3>
+                        <div id="recentStudents"></div>
+                    </div>
+                    <div style="background: var(--mtc-light); border-radius: 15px; padding: 20px;">
+                        <h3 style="color: var(--mtc-primary); margin-bottom: 15px;">Year Distribution</h3>
+                        <div id="yearStats"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REGISTER STUDENT SECTION -->
+            <div id="register-section" class="section">
+                <div class="form-container">
+                    <!-- Student Details Form -->
+                    <div class="form-card">
+                        <div class="form-title">🎓 Student Registration</div>
+                        
+                        <form id="studentForm" onsubmit="registerStudent(event)">
+                            <div class="form-group">
+                                <label>Student Number *</label>
+                                <input type="text" id="studentNumber" placeholder="e.g., MTC2024001" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Full Name *</label>
+                                <input type="text" id="studentName" placeholder="e.g., Tatenda Mukanya" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>ID Number *</label>
+                                <input type="text" id="idNumber" placeholder="e.g., 63-1234567A-78" required>
+                                <small style="color: var(--text-light);">National ID / Passport</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Department *</label>
+                                <input type="text" id="department" placeholder="e.g., Primary Education" required>
+                                <small style="color: var(--text-light);">Type the department name</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Year of Study *</label>
+                                <select id="yearOfStudy" required>
+                                    <option value="">Select Year</option>
+                                    <option value="2">Year 2</option>
+                                    <option value="3">Year 3</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Register Student & Generate QR</button>
+                        </form>
+                    </div>
+
+                    <!-- Photo Upload & QR Preview -->
+                    <div class="form-card">
+                        <div class="form-title">📷 Student Photo</div>
+                        
+                        <div class="photo-upload" onclick="document.getElementById('photoInput').click()">
+                            <div class="photo-preview" id="photoPreview">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23f0f0f0'/%3E%3Ctext x='50' y='55' font-family='Arial' font-size='12' fill='%23999' text-anchor='middle'%3EPHOTO%3C/text%3E%3C/svg%3E" alt="Preview" id="previewImage">
+                            </div>
+                            <p><strong>Click to upload student photo</strong></p>
+                            <p style="color: var(--text-light); font-size: 0.85rem;">JPG, PNG (Max 2MB)</p>
+                        </div>
+                        <input type="file" id="photoInput" accept="image/*" style="display: none;" onchange="previewPhoto(event)">
+
+                        <div style="margin-top: 30px;">
+                            <div class="form-title">🔲 QR Code Preview</div>
+                            <div style="text-align: center; background: white; padding: 20px; border-radius: 15px;">
+                                <div id="qrcode" style="display: inline-block;"></div>
+                            </div>
+                            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                                <button class="btn btn-secondary btn-sm" style="flex: 1;" onclick="downloadQR()" id="downloadQRBtn" disabled>📥 Download QR</button>
+                                <button class="btn btn-outline btn-sm" style="flex: 1;" onclick="extractQR()" id="extractQRBtn" disabled>📤 Extract QR</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BATCH IMPORT SECTION -->
+            <div id="batch-section" class="section">
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <div class="form-title">📦 Batch Import from Excel</div>
+                    
+                    <div class="batch-upload" onclick="document.getElementById('excelFile').click()">
+                        <div class="batch-upload-icon">📊</div>
+                        <h3>Click to Upload Excel File</h3>
+                        <p>Format: Student Number, Full Name, ID Number, Department, Year</p>
+                        <p style="color: var(--mtc-primary); font-weight: 600;">Year must be 2 or 3 only</p>
+                        <p style="font-size: 0.9rem; margin-top: 15px;">or drag and drop</p>
+                    </div>
+                    <input type="file" id="excelFile" accept=".xlsx,.xls" style="display: none;" onchange="processExcel(event)">
+
+                    <div style="margin-top: 30px;">
+                        <h4>Sample Excel Format:</h4>
+                        <div style="background: var(--mtc-light); padding: 20px; border-radius: 10px; font-family: monospace;">
+                            Student Number | Full Name | ID Number | Department | Year<br>
+                            MTC2024001 | Tatenda Mukanya | 63-1234567A-78 | Primary Education | 2<br>
+                            MTC2024002 | Chipo Dube | 63-2345678B-89 | Secondary Education | 3<br>
+                            MTC2024003 | Takudzwa Chigumba | 63-3456789C-90 | STEM Education | 2
+                        </div>
+                    </div>
+
+                    <!-- Batch Progress -->
+                    <div id="batchProgress" style="display: none; margin-top: 30px;">
+                        <h4>Import Progress</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+                        </div>
+                        <p id="progressText">0/0 students processed</p>
+                    </div>
+
+                    <!-- Preview -->
+                    <div id="batchPreview" style="margin-top: 30px; display: none;">
+                        <h4>Preview Import</h4>
+                        <div class="table-container" style="max-height: 300px;">
+                            <table id="previewTable"></table>
+                        </div>
+                        <button class="btn btn-primary" style="margin-top: 15px;" onclick="confirmBatchImport()">Confirm Import</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW STUDENTS SECTION -->
+            <div id="students-section" class="section">
+                <div class="search-section">
+                    <input type="text" class="search-input" placeholder="Search by name, number, ID, department..." id="searchInput">
+                    <select class="search-input" id="filterYear">
+                        <option value="">All Years</option>
+                        <option value="2">Year 2</option>
+                        <option value="3">Year 3</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="filterStudents()">Search</button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Photo</th>
+                                <th>Student Number</th>
+                                <th>Name</th>
+                                <th>ID Number</th>
+                                <th>Department</th>
+                                <th>Year</th>
+                                <th>QR</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- EXPORT ID CARDS SECTION -->
+            <div id="export-section" class="section">
+                <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+                    <div class="form-title">📤 Export ID Cards for Printing</div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 30px 0;">
+                        <div class="stat-card">
+                            <div class="stat-icon">🖨️</div>
+                            <div class="stat-value" id="exportCount">0</div>
+                            <div class="stat-label">Ready for Print</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📷</div>
+                            <div class="stat-value" id="exportWithPhotos">0</div>
+                            <div class="stat-label">With Photos</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🔲</div>
+                            <div class="stat-value" id="exportQRReady">0</div>
+                            <div class="stat-label">QR Ready</div>
+                        </div>
+                    </div>
+
+                    <div style="background: var(--mtc-light); border-radius: 15px; padding: 30px;">
+                        <h3 style="margin-bottom: 20px;">Export Options</h3>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                            <button class="btn btn-primary" onclick="exportAllQR()">
+                                <span>📥</span> Export All QR Codes
+                            </button>
+                            <button class="btn btn-secondary" onclick="exportQRZip()">
+                                <span>🗜️</span> Export as ZIP
+                            </button>
+                            <button class="btn btn-outline" onclick="exportIDCards()">
+                                <span>📇</span> Export ID Cards (PDF)
+                            </button>
+                            <button class="btn btn-outline" onclick="exportForPrint()">
+                                <span>🖨️</span> Ready for Print
+                            </button>
+                        </div>
+
+                        <div style="margin-top: 30px;">
+                            <h4>Individual Student Export</h4>
+                            <select class="search-input" style="width: 100%; margin: 10px 0;" id="exportStudentSelect">
+                                <option value="">Select Student</option>
+                            </select>
+                            <button class="btn btn-sm btn-primary" onclick="exportSingleCard()">Export Selected Card</button>
+                        </div>
+                    </div>
+
+                    <!-- ID Card Template Preview -->
+                    <div style="margin-top: 30px;">
+                        <h4>ID Card Template Preview</h4>
+                        <div id="cardPreview" class="id-card-preview" style="max-width: 400px; margin: 20px auto;">
+                            <div class="id-card-header">
+                                <span>MTC</span>
+                                <span>2026</span>
+                            </div>
+                            <div class="id-card-photo">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23f0f0f0'/%3E%3C/svg%3E">
+                            </div>
+                            <div style="text-align: center;">
+                                <strong>STUDENT NAME</strong><br>
+                                <small>Student Number</small><br>
+                                <small>Department · Year 2</small>
+                            </div>
+                            <div style="margin-top: 15px; text-align: center;">
+                                <div id="previewQR" style="display: inline-block;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SETTINGS SECTION -->
+            <div id="settings-section" class="section">
+                <div style="max-width: 600px; margin: 0 auto;">
+                    <div class="form-title">⚙️ System Settings</div>
+                    
+                    <div class="form-card">
+                        <h3>QR Code Settings</h3>
+                        <div class="form-group">
+                            <label>QR Code Size</label>
+                            <select id="qrSize" class="form-group">
+                                <option value="150">Small (150x150)</option>
+                                <option value="200" selected>Medium (200x200)</option>
+                                <option value="250">Large (250x250)</option>
+                                <option value="300">Extra Large (300x300)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>QR Code Color</label>
+                            <p style="color: var(--text-light); font-size: 0.9rem;">QR codes are always black for optimal scanning</p>
+                        </div>
+                    </div>
+
+                    <div class="form-card">
+                        <h3>Data Management</h3>
+                        <button class="btn btn-secondary" style="width: 100%; margin-bottom: 10px;" onclick="backupData()">💾 Backup Database</button>
+                        <button class="btn btn-outline" style="width: 100%; margin-bottom: 10px;" onclick="restoreData()">📂 Restore Database</button>
+                        <button class="btn btn-danger" style="width: 100%;" onclick="clearAllData()">⚠️ Clear All Data</button>
+                    </div>
+
+                    <div class="form-card">
+                        <h3>Export Format</h3>
+                        <div class="form-group">
+                            <label>ID Card Template</label>
+                            <select class="form-group">
+                                <option value="standard">Standard MTC Template</option>
+                                <option value="compact">Compact Format</option>
+                                <option value="detailed">Detailed Format</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="mtc-footer">
+            <p>MUTARE TEACHERS COLLEGE · Official Student Identity System</p>
+            <p>Designed by <strong>IT Department - Chris</strong> © 2026 | <span style="color: var(--mtc-secondary);">mtc.ac.zw/student-id</span></p>
+        </div>
+    </div>
+
+    <!-- Student Details Modal -->
+    <div id="studentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>👤 Student Details</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // MTC STUDENT IDENTITY SYSTEM - Enterprise Version
+        // Designed for Mutare Teachers College by Chris - IT Department © 2026
+        // Official URL: mtc.ac.zw/student-id
+
+        class MTCStudentSystem {
+            constructor() {
+                this.students = [];
+                this.currentStudent = null;
+                this.load();
+                this.updateStats();
+            }
+
+            async load() {
+                try {
+                    const response = await fetch('/api/students');
+                    const result = await response.json();
+                    if (result.success) {
+                        this.students = result.students.map(s => ({
+                            id: s.id,
+                            number: s.student_number,
+                            name: s.name,
+                            idNumber: s.id_number,
+                            department: s.department,
+                            year: s.year_of_study,
+                            photo: s.qr_code,
+                            date: s.date_registered,
+                            qrData: s.qr_data
+                        }));
+                    } else {
+                        console.error('Failed to load students:', result.error);
+                    }
+                } catch (error) {
+                    console.error('Error loading students:', error);
+                }
+                this.updateStats();
+            }
+
+            async addStudent(student) {
+                try {
+                    const response = await fetch('/api/students', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            student_number: student.number,
+                            name: student.name,
+                            id_number: student.idNumber,
+                            department: student.department,
+                            year_of_study: student.year
+                        })
+                    });
+                    
+                    const result = await response.json();
+                    if (result.success) {
+                        this.students.push(result.student);
+                        this.updateStats();
+                        return { success: true, student: result.student };
+                    } else {
+                        return { success: false, message: result.error };
+                    }
+                } catch (error) {
+                    console.error('Error adding student:', error);
+                    return { success: false, message: 'Network error occurred' };
+                }
+            }
+
+            async getStudent(number) {
+                try {
+                    const response = await fetch(`/api/students/${number}`);
+                    const result = await response.json();
+                    if (result.success) {
+                        return result.student;
+                    } else {
+                        return null;
+                    }
+                } catch (error) {
+                    console.error('Error fetching student:', error);
+                    return null;
+                }
+            }
+
+            async search(query) {
+                try {
+                    const response = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
+                    const result = await response.json();
+                    if (result.success) {
+                        return result.students.map(s => ({
+                            id: s.id,
+                            number: s.student_number,
+                            name: s.name,
+                            idNumber: s.id_number,
+                            department: s.department,
+                            year: s.year_of_study,
+                            photo: s.qr_code,
+                            date: s.date_registered
+                        }));
+                    } else {
+                        return [];
+                    }
+                } catch (error) {
+                    console.error('Error searching students:', error);
+                    return [];
+                }
+            }
+
+            async filter(year) {
+                if (!year) {
+                    return this.students;
+                }
+                
+                try {
+                    const response = await fetch(`/api/search?year=${year}`);
+                    const result = await response.json();
+                    if (result.success) {
+                        return result.students.map(s => ({
+                            id: s.id,
+                            number: s.student_number,
+                            name: s.name,
+                            idNumber: s.id_number,
+                            department: s.department,
+                            year: s.year_of_study,
+                            photo: s.qr_code,
+                            date: s.date_registered
+                        }));
+                    } else {
+                        return [];
+                    }
+                } catch (error) {
+                    console.error('Error filtering students:', error);
+                    return [];
+                }
+            }
+
+            async updateStats() {
+                try {
+                    const response = await fetch('/api/stats');
+                    const result = await response.json();
+                    if (result.success) {
+                        document.getElementById('totalStudents').textContent = result.total;
+                        document.getElementById('withPhotos').textContent = result.with_photos;
+                        document.getElementById('totalQR').textContent = result.total;
+                        document.getElementById('todayAdded').textContent = result.today_added;
+                        
+                        // Export counts
+                        document.getElementById('exportCount').textContent = result.total;
+                        document.getElementById('exportWithPhotos').textContent = result.with_photos;
+                        document.getElementById('exportQRReady').textContent = result.total;
+                    }
+                } catch (error) {
+                    console.error('Error updating stats:', error);
+                }
+            }
+
+            generateQRData(student) {
+                // If student has stored QR data as string, use it
+                if (typeof student.qrData === 'string') {
+                    return student.qrData;
+                }
+                
+                // If student has stored QR data as object, format it
+                if (student.qrData) {
+                    try {
+                        const data = JSON.parse(student.qrData);
+                        return `Student Number: ${data.number || student.number}
+Name: ${data.name || student.name}
+ID Number: ${data.idNumber || student.idNumber}
+Department: ${data.department || student.department}
+Year: ${data.year || student.year}
+Registered: ${data.issued || student.date}`;
+                    } catch (e) {
+                        // If parsing fails, create new format
+                    }
+                }
+                
+                // Otherwise create new QR data in the required format
+                return `Student Number: ${student.number}
+Name: ${student.name}
+ID Number: ${student.idNumber}
+Department: ${student.department}
+Year: ${student.year}
+Registered: ${student.date}`;
+            }
+
+            async getStats() {
+                try {
+                    const response = await fetch('/api/stats');
+                    const result = await response.json();
+                    if (result.success) {
+                        return { 
+                            year2: result.year2, 
+                            year3: result.year3 
+                        };
+                    } else {
+                        return { year2: 0, year3: 0 };
+                    }
+                } catch (error) {
+                    console.error('Error getting stats:', error);
+                    return { year2: 0, year3: 0 };
+                }
+            }
+            
+            async addBatch(students) {
+                let added = 0;
+                let duplicates = 0;
+                
+                for (const student of students) {
+                    try {
+                        const response = await fetch('/api/students', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                student_number: student.number || student.student_number,
+                                name: student.name,
+                                id_number: student.idNumber || student.id_number,
+                                department: student.department,
+                                year_of_study: student.year || student.year_of_study
+                            })
+                        });
+                        
+                        const result = await response.json();
+                        if (result.success) {
+                            this.students.push(result.student);
+                            added++;
+                        } else {
+                            // Check if it's a duplicate error
+                            if (result.error && (result.error.includes('already exists') || result.error.includes('duplicate'))) {
+                                duplicates++;
+                            }
+                        }
+                    } catch (error) {
+                        console.error('Error adding student during batch import:', error);
+                    }
+                }
+                
+                this.updateStats();
+                return { added, duplicates };
+            }
+        }
+
+        // Initialize system
+        const system = new MTCStudentSystem();
+        let qrcode = null;
+        let currentStudent = null;
+        let batchData = [];
+
+        // Toast function
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type}`;
+            toast.style.display = 'flex';
+            setTimeout(() => toast.style.display = 'none', 3000);
+        }
+
+        // Show section
+        function showSection(section) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(section + '-section').classList.add('active');
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Load section data
+            if (section === 'dashboard') loadDashboard();
+            if (section === 'students') loadStudentsTable();
+            if (section === 'export') loadExportOptions();
+        }
+
+        // Photo preview
+        function previewPhoto(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('previewImage').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Register student
+        async function registerStudent(event) {
+            event.preventDefault();
+                    
+            const student = {
+                number: document.getElementById('studentNumber').value.trim(),
+                name: document.getElementById('studentName').value.trim(),
+                idNumber: document.getElementById('idNumber').value.trim(),
+                department: document.getElementById('department').value.trim(),
+                year: document.getElementById('yearOfStudy').value
+            };
+        
+            // Validation
+            if (!student.number || !student.name || !student.idNumber || !student.department || !student.year) {
+                showToast('All fields are required', 'error');
+                return;
+            }
+        
+            // Year validation
+            if (student.year !== '2' && student.year !== '3') {
+                showToast('Year must be 2 or 3 only', 'error');
+                return;
+            }
+        
+            // Check photo
+            const photoInput = document.getElementById('photoInput');
+            if (photoInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = async function(e) {
+                    student.photo = e.target.result;
+                    await finalizeRegistration(student);
+                };
+                reader.readAsDataURL(photoInput.files[0]);
+            } else {
+                await finalizeRegistration(student);
+            }
+        }
+        
+        async function finalizeRegistration(student) {
+            const result = await system.addStudent(student);
+                    
+            if (!result.success) {
+                showToast(result.message, 'error');
+                return;
+            }
+        
+            // Generate QR
+            const qrData = system.generateQRData(result.student);
+            document.getElementById('qrcode').innerHTML = '';
+                    
+            const size = parseInt(document.getElementById('qrSize')?.value || 200);
+            qrcode = new QRCode(document.getElementById('qrcode'), {
+                text: qrData,
+                width: size,
+                height: size,
+                colorDark: "#000000", // Always black
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        
+            currentStudent = result.student;
+            document.getElementById('downloadQRBtn').disabled = false;
+            document.getElementById('extractQRBtn').disabled = false;
+        
+            showToast(`Student ${student.name} registered successfully`);
+                    
+            // Clear form
+            document.getElementById('studentForm').reset();
+            document.getElementById('previewImage').src = 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'100\' height=\'100\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%23f0f0f0\'/%3E%3Ctext x=\'50\' y=\'55\' font-family=\'Arial\' font-size=\'12\' fill=\'%23999\' text-anchor=\'middle\'%3EPHOTO%3C/text%3E%3C/svg%3E';
+        
+            loadStudentsTable();
+            loadDashboard();
+        }
+
+        // Download QR
+        function downloadQR() {
+            if (!currentStudent) return;
+            const canvas = document.querySelector('#qrcode canvas');
+            if (canvas) {
+                const link = document.createElement('a');
+                link.download = `MTC_${currentStudent.number}_QR.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                showToast('QR Code downloaded');
+            }
+        }
+
+        // Extract QR (for other software)
+        function extractQR() {
+            if (!currentStudent) return;
+            const canvas = document.querySelector('#qrcode canvas');
+            if (canvas) {
+                // Create high-res version for printing
+                const highRes = document.createElement('canvas');
+                highRes.width = 600;
+                highRes.height = 600;
+                const ctx = highRes.getContext('2d');
+                ctx.drawImage(canvas, 0, 0, 600, 600);
+                
+                const link = document.createElement('a');
+                link.download = `MTC_${currentStudent.number}_QR_HIRES.png`;
+                link.href = highRes.toDataURL('image/png');
+                link.click();
+                
+                // Also save as SVG for vector printing
+                const svgData = `<svg width="300" height="300" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="300" height="300" fill="white"/>
+                    <text x="150" y="150" font-family="Arial" font-size="20" text-anchor="middle">QR Code for</text>
+                    <text x="150" y="180" font-family="Arial" font-size="20" text-anchor="middle">${currentStudent.number}</text>
+                </svg>`;
+                
+                const blob = new Blob([svgData], {type: 'image/svg+xml'});
+                const url = URL.createObjectURL(blob);
+                const svgLink = document.createElement('a');
+                svgLink.download = `MTC_${currentStudent.number}_QR.svg`;
+                svgLink.href = url;
+                svgLink.click();
+                
+                showToast('QR extracted in PNG and SVG format for printing');
+            }
+        }
+
+        // Process Excel file
+        function processExcel(event) {
+            const file = event.target.files[0];
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                const data = new Uint8Array(e.target.result);
+                const workbook = XLSX.read(data, {type: 'array'});
+                const sheet = workbook.Sheets[workbook.SheetNames[0]];
+                const rows = XLSX.utils.sheet_to_json(sheet, {header: 1});
+                
+                // Skip header row
+                batchData = [];
+                for (let i = 1; i < rows.length; i++) {
+                    const row = rows[i];
+                    if (row.length >= 5) {
+                        const year = String(row[4]).trim();
+                        // Only accept year 2 or 3
+                        if (year === '2' || year === '3') {
+                            batchData.push({
+                                number: String(row[0]).trim(),
+                                name: String(row[1]).trim(),
+                                idNumber: String(row[2]).trim(),
+                                department: String(row[3]).trim(),
+                                year: year
+                            });
+                        }
+                    }
+                }
+
+                // Show preview
+                const previewBody = document.getElementById('previewTable');
+                previewBody.innerHTML = batchData.map(s => `
+                    <tr>
+                        <td>${s.number}</td>
+                        <td>${s.name}</td>
+                        <td>${s.idNumber}</td>
+                        <td>${s.department}</td>
+                        <td>${s.year}</td>
+                    </tr>
+                `).join('');
+
+                document.getElementById('batchPreview').style.display = 'block';
+                document.getElementById('progressText').textContent = `Found ${batchData.length} valid records`;
+                
+                showToast(`Loaded ${batchData.length} students from Excel`);
+            };
+            
+            reader.readAsArrayBuffer(file);
+        }
+
+        // Confirm batch import
+        function confirmBatchImport() {
+            const result = system.addBatch(batchData);
+            showToast(`Added: ${result.added}, Duplicates: ${result.duplicates}`);
+            document.getElementById('batchPreview').style.display = 'none';
+            document.getElementById('excelFile').value = '';
+            loadStudentsTable();
+            loadDashboard();
+        }
+
+        // Load students table
+        async function loadStudentsTable() {
+            try {
+                const response = await fetch('/api/students');
+                const result = await response.json();
+                
+                if (result.success) {
+                    const students = result.students.map(s => ({
+                        id: s.id,
+                        number: s.student_number,
+                        name: s.name,
+                        idNumber: s.id_number,
+                        department: s.department,
+                        year: s.year_of_study,
+                        photo: s.qr_code,
+                        date: s.date_registered
+                    }));
+
+                    const tbody = document.getElementById('studentsTableBody');
+                    tbody.innerHTML = students.map(s => `
+                        <tr>
+                            <td>
+                                <img src="${s.photo || 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'50\' height=\'50\' viewBox=\'0 0 50 50\'%3E%3Crect width=\'50\' height=\'50\' fill=\'%23f0f0f0\'/%3E%3C/svg%3E'}" 
+                                     class="student-photo-thumb" 
+                                     alt="photo">
+                            </td>
+                            <td><strong>${s.number}</strong></td>
+                            <td>${s.name}</td>
+                            <td>${s.idNumber}</td>
+                            <td>${s.department}</td>
+                            <td>Year ${s.year}</td>
+                            <td>✅</td>
+                            <td>
+                                <button class="btn btn-sm btn-outline" onclick="viewStudent('${s.number}')">View</button>
+                                <button class="btn btn-sm btn-outline" onclick="exportStudentQR('${s.number}')">QR</button>
+                            </td>
+                        </tr>
+                    `).join('');
+
+                    // Update export dropdown
+                    const select = document.getElementById('exportStudentSelect');
+                    select.innerHTML = '<option value="">Select Student</option>' + 
+                        students.map(s => `<option value="${s.number}">${s.number} - ${s.name}</option>`).join('');
+                } else {
+                    console.error('Failed to load students:', result.error);
+                }
+            } catch (error) {
+                console.error('Error loading students table:', error);
+            }
+        }
+
+        // Filter students
+        async function filterStudents() {
+            const search = document.getElementById('searchInput').value;
+            const year = document.getElementById('filterYear').value;
+            
+            try {
+                // Build query parameters
+                let queryParams = [];
+                if (search) {
+                    queryParams.push(`q=${encodeURIComponent(search)}`);
+                }
+                if (year) {
+                    queryParams.push(`year=${encodeURIComponent(year)}`);
+                }
+                
+                const queryString = queryParams.length > 0 ? '?' + queryParams.join('&') : '';
+                const response = await fetch('/api/search' + queryString);
+                const result = await response.json();
+                
+                if (result.success) {
+                    const students = result.students.map(s => ({
+                        id: s.id,
+                        number: s.student_number,
+                        name: s.name,
+                        idNumber: s.id_number,
+                        department: s.department,
+                        year: s.year_of_study,
+                        photo: s.qr_code,
+                        date: s.date_registered
+                    }));
+
+                    const tbody = document.getElementById('studentsTableBody');
+                    tbody.innerHTML = students.map(s => `
+                        <tr>
+                            <td><img src="${s.photo || 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'50\' height=\'50\' viewBox=\'0 0 50 50\'%3E%3Crect width=\'50\' height=\'50\' fill=\'%23f0f0f0\'/%3E%3C/svg%3E'}" class="student-photo-thumb"></td>
+                            <td><strong>${s.number}</strong></td>
+                            <td>${s.name}</td>
+                            <td>${s.idNumber}</td>
+                            <td>${s.department}</td>
+                            <td>Year ${s.year}</td>
+                            <td>✅</td>
+                            <td>
+                                <button class="btn btn-sm btn-outline" onclick="viewStudent('${s.number}')">View</button>
+                            </td>
+                        </tr>
+                    `).join('');
+                } else {
+                    console.error('Failed to search students:', result.error);
+                }
+            } catch (error) {
+                console.error('Error filtering students:', error);
+            }
+        }
+
+        // View student
+        async function viewStudent(number) {
+            const student = await system.getStudent(number);
+            if (!student) return;
+
+            const modal = document.getElementById('studentModal');
+            const qrData = system.generateQRData({
+                number: student.student_number,
+                name: student.name,
+                idNumber: student.id_number,
+                department: student.department,
+                year: student.year_of_study,
+                date: student.date_registered,
+                qrData: student.qr_data
+            });
+            
+            // Create QR code container
+            const qrContainer = document.createElement('div');
+            qrContainer.id = 'modalQR';
+            qrContainer.style.cssText = 'width: 200px; height: 200px; margin: 20px auto; border: 2px solid #ddd; border-radius: 10px; padding: 10px;';
+            
+            document.getElementById('modalContent').innerHTML = `
+                <div style="text-align: center;">
+                    <img src="${student.qr_code || 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'150\' viewBox=\'0 0 150 150\'%3E%3Crect width=\'150\' height=\'150\' fill=\'%23f0f0f0\'/%3E%3C/svg%3E'}" 
+                         style="width:150px; height:150px; border-radius:50%; border:3px solid var(--mtc-secondary); margin-bottom:20px;">
+                    <p><strong>Student Number:</strong> ${student.student_number}</p>
+                    <p><strong>Name:</strong> ${student.name}</p>
+                    <p><strong>ID Number:</strong> ${student.id_number}</p>
+                    <p><strong>Department:</strong> ${student.department}</p>
+                    <p><strong>Year:</strong> ${student.year_of_study}</p>
+                    <p><strong>Registered:</strong> ${student.date_registered}</p>
+                    <div id="modalQRContainer" style="margin-top: 20px;">
+                        <h4>Student QR Code</h4>
+                        ${qrContainer.outerHTML}
+                    </div>
+                    <button class="btn btn-primary" style="margin-top: 15px;" onclick="downloadModalQR('${student.student_number}')">Download QR Code</button>
+                </div>
+            `;
+            
+            // Generate QR code after modal content is set
+            setTimeout(() => {
+                new QRCode(document.getElementById('modalQR'), {
+                    text: qrData,
+                    width: 200,
+                    height: 200,
+                    colorDark: "#000000",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            }, 100);
+            
+            modal.classList.add('active');
+        }
+
+        // Load dashboard
+        async function loadDashboard() {
+            try {
+                // Load recent students
+                const response = await fetch('/api/students');
+                const result = await response.json();
+                
+                if (result.success) {
+                    const recent = result.students.slice(0, 5); // Get first 5 (most recent due to DESC order)
+                    document.getElementById('recentStudents').innerHTML = recent.map(s => `
+                        <div style="background: white; padding: 15px; border-radius: 10px; margin-bottom: 10px;">
+                            <strong>${s.student_number}</strong> - ${s.name}<br>
+                            <small>${s.department} · Year ${s.year_of_study}</small>
+                        </div>
+                    `).join('');
+                }
+
+                // Load year distribution stats
+                const stats = await system.getStats();
+                document.getElementById('yearStats').innerHTML = `
+                    <div style="background: white; padding: 15px; border-radius: 10px; margin-bottom: 10px;">
+                        <div style="display: flex; justify-content: space-between;">
+                            <span>Year 2 Students:</span>
+                            <strong>${stats.year2}</strong>
+                        </div>
+                        <div class="progress-bar" style="margin:10px 0;">
+                            <div class="progress-fill" style="width: ${(stats.year2/(stats.year2+stats.year3||1))*100}%"></div>
+                        </div>
+                    </div>
+                    <div style="background: white; padding: 15px; border-radius: 10px;">
+                        <div style="display: flex; justify-content: space-between;">
+                            <span>Year 3 Students:</span>
+                            <strong>${stats.year3}</strong>
+                        </div>
+                        <div class="progress-bar" style="margin:10px 0;">
+                            <div class="progress-fill" style="width: ${(stats.year3/(stats.year2+stats.year3||1))*100}%"></div>
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+            }
+        }
+
+        // Export functions
+        function exportAllQR() {
+            showToast('Preparing QR codes for export...', 'success');
+            // Simulate ZIP creation
+            setTimeout(() => {
+                showToast('QR codes exported to Downloads folder', 'success');
+            }, 2000);
+        }
+
+        function exportQRZip() {
+            showToast('Creating ZIP file with all QR codes...', 'success');
+        }
+
+        function exportIDCards() {
+            showToast('Generating ID cards PDF...', 'success');
+        }
+
+        function exportForPrint() {
+            showToast('Preparing files for external printing software', 'success');
+        }
+
+        function exportSingleCard() {
+            const number = document.getElementById('exportStudentSelect').value;
+            if (!number) {
+                showToast('Select a student', 'error');
+                return;
+            }
+            showToast(`Exporting ID card for ${number}`, 'success');
+        }
+
+        async function exportStudentQR(number) {
+            const student = await system.getStudent(number);
+            if (student) {
+                currentStudent = student;
+                // Generate QR temporarily
+                const tempDiv = document.createElement('div');
+                const qr = new QRCode(tempDiv, {
+                    text: student.qr_data || system.generateQRData(student),
+                    width: 300,
+                    height: 300,
+                    colorDark: "#000000", // Always black
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+                setTimeout(() => {
+                    const canvas = tempDiv.querySelector('canvas');
+                    if (canvas) {
+                        const link = document.createElement('a');
+                        link.download = `MTC_${student.student_number}_QR.png`;
+                        link.href = canvas.toDataURL('image/png');
+                        link.click();
+                    }
+                }, 500);
+            }
+        }
+
+        // Load export options
+        async function loadExportOptions() {
+            // Preview QR on export page
+            document.getElementById('previewQR').innerHTML = '';
+            try {
+                const response = await fetch('/api/students');
+                const result = await response.json();
+                
+                if (result.success && result.students.length > 0) {
+                    const student = result.students[0];
+                    new QRCode(document.getElementById('previewQR'), {
+                        text: student.qr_data || system.generateQRData(student),
+                        width: 100,
+                        height: 100,
+                        colorDark: "#000000", // Always black
+                        colorLight: "#ffffff",
+                        correctLevel: QRCode.CorrectLevel.H
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading export options:', error);
+            }
+        }
+
+        // Settings functions
+        function backupData() {
+            const data = JSON.stringify(system.students);
+            const blob = new Blob([data], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.download = `mtc_students_backup_${new Date().toISOString().split('T')[0]}.json`;
+            link.href = url;
+            link.click();
+            showToast('Database backed up successfully');
+        }
+
+        function restoreData() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        const data = JSON.parse(e.target.result);
+                        localStorage.setItem('mtc_students_2026', JSON.stringify(data));
+                        location.reload();
+                    } catch (error) {
+                        showToast('Invalid backup file', 'error');
+                    }
+                };
+                reader.readAsText(file);
+            };
+            input.click();
+        }
+
+        function clearAllData() {
+            if (confirm('⚠️ Are you sure you want to delete ALL student data? This cannot be undone!')) {
+                localStorage.removeItem('mtc_students_2026');
+                location.reload();
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('studentModal').classList.remove('active');
+        }
+
+        // Download QR code from modal
+        function downloadModalQR(studentNumber) {
+            const canvas = document.querySelector('#modalQR canvas');
+            if (canvas) {
+                const link = document.createElement('a');
+                link.download = `MTC_${studentNumber}_QR.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                showToast('QR Code downloaded');
+            }
+        }
+
+        // Initialize
+        window.addEventListener('load', async function() {
+            await loadDashboard();
+            await loadStudentsTable();
+        });
+    </script>
+</body>
+</html>

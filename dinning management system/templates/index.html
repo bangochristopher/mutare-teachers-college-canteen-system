@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTC Dining · Scanner Dashboard | Mutare Teachers College</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="college-info">
+                <h1>MUTARE TEACHERS COLLEGE</h1>
+                <p>Scanner Dashboard & Statistics</p>
+            </div>
+            <div class="url-badge">
+                <span>mtc</span>.ac.zw/dining/scanner
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-bar">
+            <button class="nav-btn active" onclick="showSection('dashboard')">📊 SCANNER DASHBOARD</button>
+            <button class="nav-btn" onclick="showSection('register')">📋 DAILY REGISTER</button>
+            <button class="nav-btn" onclick="showSection('history')">📜 FULL HISTORY</button>
+            <button class="nav-btn" onclick="showSection('reports')">📑 REPORTS</button>
+            <button class="nav-btn scanner-nav-btn" onclick="showSection('scanner')">
+                <span>📷</span> BARCODE SCANNER
+            </button>
+        </div>
+
+        <!-- Date Bar -->
+        <div class="date-bar">
+            <div class="date-controls">
+                <input type="date" class="date-input" id="currentDate" value="{{ current_date }}">
+                <button class="btn btn-primary" onclick="setToday()">Today</button>
+            </div>
+            <div class="meal-indicator">
+                <span class="meal-badge breakfast" onclick="setMeal('breakfast')">🍳 Breakfast</span>
+                <span class="meal-badge lunch active" onclick="setMeal('lunch')">🍲 Lunch</span>
+                <span class="meal-badge dinner" onclick="setMeal('dinner')">🍛 Dinner</span>
+            </div>
+        </div>
+
+        <!-- MAIN: SCANNER DASHBOARD SECTION -->
+        <div id="dashboard-section" style="display: block;">
+            <!-- STATISTICS CARDS -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-value" id="totalStudentsStat">0</div>
+                    <div class="stat-label">TOTAL APPROVED STUDENTS</div>
+                    <div class="stat-sub">In accommodation system</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-value" id="ateTodayStat">0</div>
+                    <div class="stat-label">ATE TODAY</div>
+                    <div class="stat-sub" id="atePercent">0% of total</div>
+                    <div class="stat-progress">
+                        <div class="stat-progress-fill" id="ateProgress" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏳</div>
+                    <div class="stat-value" id="leftTodayStat">0</div>
+                    <div class="stat-label">STILL TO EAT</div>
+                    <div class="stat-sub" id="leftPercent">100% remaining</div>
+                    <div class="stat-progress">
+                        <div class="stat-progress-fill" id="leftProgress" style="width: 100%; background: var(--warning);"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-value" id="scansTodayStat">0</div>
+                    <div class="stat-label">SCANS TODAY</div>
+                    <div class="stat-sub" id="scanBreakdown">0 approved · 0 rejected</div>
+                </div>
+            </div>
+
+            <!-- MEAL SELECTOR -->
+            <div class="meal-selector">
+                <div class="meal-option breakfast" onclick="selectMealStat('breakfast')">
+                    🍳 BREAKFAST
+                    <div class="meal-time" id="breakfastTime">06:30 - 08:30</div>
+                    <div style="font-size:1.2rem; margin-top:5px;" id="breakfastCountStat">0</div>
+                </div>
+                <div class="meal-option lunch active" onclick="selectMealStat('lunch')">
+                    🍲 LUNCH
+                    <div class="meal-time" id="lunchTime">12:00 - 14:00</div>
+                    <div style="font-size:1.2rem; margin-top:5px;" id="lunchCountStat">0</div>
+                </div>
+                <div class="meal-option dinner" onclick="selectMealStat('dinner')">
+                    🍛 DINNER
+                    <div class="meal-time" id="dinnerTime">18:00 - 20:00</div>
+                    <div style="font-size:1.2rem; margin-top:5px;" id="dinnerCountStat">0</div>
+                </div>
+            </div>
+
+            <!-- WHO ATE / WHO LEFT BREAKDOWN -->
+            <div class="attendance-breakdown">
+                <!-- Students who ate -->
+                <div class="ate-card">
+                    <div class="breakdown-header">
+                        <span class="breakdown-title">✅ ALREADY ATE</span>
+                        <span class="breakdown-count" id="ateCount">0</span>
+                    </div>
+                    <div class="student-list" id="ateList">
+                        <div style="text-align:center; color:#666; padding:20px;">No students have eaten yet</div>
+                    </div>
+                </div>
+                <!-- Students who haven't eaten -->
+                <div class="left-card">
+                    <div class="breakdown-header">
+                        <span class="breakdown-title">⏳ YET TO EAT</span>
+                        <span class="breakdown-count" id="leftCount">0</span>
+                    </div>
+                    <div class="student-list" id="leftList">
+                        <!-- Will be populated with students -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- RECENT SCANNED STUDENTS -->
+            <div class="recent-section">
+                <div class="section-header">
+                    <div class="section-title">📱 RECENT SCANS</div>
+                    <div>
+                        <button class="view-all-btn" onclick="filterRecent('all')">All</button>
+                        <button class="view-all-btn" onclick="filterRecent('approved')">Approved</button>
+                        <button class="view-all-btn" onclick="filterRecent('rejected')">Rejected</button>
+                    </div>
+                </div>
+                <div class="recent-grid" id="recentScansList">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- BARCODE SCANNER SECTION -->
+        <div id="scanner-section" style="display:none;">
+            <div class="scanner-dashboard">
+                <div class="dashboard-title">
+                    <h2>📷 BARCODE SCANNER</h2>
+                    <span class="live-badge">LIVE</span>
+                </div>
+                <div class="scanner-input-container">
+                    <input type="text" class="scanner-input" id="barcodeInput" 
+                           placeholder="Scan barcode here..." autofocus
+                           onkeypress="handleBarcodeScan(event)">
+                    <div class="scanner-hint">
+                        <span>⚡ Scanner ready - Press F2 for manual entry</span>
+                    </div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="scannerTotal">0</div>
+                        <div class="stat-label">Total Scans</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="scannerApproved">0</div>
+                        <div class="stat-label">Approved</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="scannerRejected">0</div>
+                        <div class="stat-label">Rejected</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="scannerPending">0</div>
+                        <div class="stat-label">Pending</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DAILY REGISTER SECTION -->
+        <div id="register-section" style="display:none;">
+            <div class="table-container">
+                <table class="register-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Student</th>
+                            <th>ID</th>
+                            <th>Hostel</th>
+                            <th>🍳 Breakfast</th>
+                            <th>🍲 Lunch</th>
+                            <th>🍛 Dinner</th>
+                        </tr>
+                    </thead>
+                    <tbody id="registerBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- FULL HISTORY SECTION -->
+        <div id="history-section" style="display:none;">
+            <div class="recent-section">
+                <div class="section-header">
+                    <div class="section-title">📜 COMPLETE SCAN HISTORY</div>
+                </div>
+                <div class="recent-grid" id="fullHistoryList" style="max-height:500px;"></div>
+            </div>
+        </div>
+
+        <!-- REPORTS SECTION -->
+        <div id="reports-section" style="display:none;">
+            <div class="recent-section">
+                <div class="section-header">
+                    <div class="section-title">📊 GENERATE REPORTS</div>
+                </div>
+                <div style="padding:20px; text-align:center;">
+                    <button class="btn btn-primary" onclick="printReport()">🖨️ Print Report</button>
+                    <button class="btn btn-success" onclick="exportData()">📥 Export Excel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Print Button (always visible) -->
+        <div class="print-section">
+            <button class="btn btn-warning" onclick="printReport()">🖨️ PRINT REGISTER</button>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>MUTARE TEACHERS COLLEGE · Scanner Statistics Dashboard</p>
+            <p>Real-time tracking of who ate, who left, and total students</p>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
